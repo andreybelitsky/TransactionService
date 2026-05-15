@@ -4,7 +4,7 @@ import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Past;
+import jakarta.validation.constraints.PastOrPresent;
 import jakarta.validation.constraints.Size;
 
 import java.math.BigDecimal;
@@ -17,7 +17,7 @@ public record CreateTransactionRequest(
         String description,
 
         @NotNull
-        @Past(message = "Transaction date must not be in the future")
+        @PastOrPresent(message = "Transaction date must not be in the future")
         LocalDate transactionDate,
 
         @NotNull
