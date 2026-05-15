@@ -25,7 +25,7 @@ public class TransactionController {
     // TODO: inject TransactionService
 
     @PostMapping
-    @ResponseStatus(HttpStatus.OK)
+    @ResponseStatus(HttpStatus.CREATED)
     public TransactionResponse createTransaction(@Valid @RequestBody CreateTransactionRequest request) {
         // TODO: call service
         return null;
