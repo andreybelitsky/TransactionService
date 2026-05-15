@@ -3,7 +3,9 @@ package com.github.andreybelitsky.transactions.controller;
 import com.github.andreybelitsky.transactions.dto.ConvertedTransactionResponse;
 import com.github.andreybelitsky.transactions.dto.CreateTransactionRequest;
 import com.github.andreybelitsky.transactions.dto.TransactionResponse;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,13 +19,14 @@ import java.util.UUID;
 
 @RestController
 @RequestMapping("/api/transactions")
+@Validated
 public class TransactionController {
 
     // TODO: inject TransactionService
 
     @PostMapping
     @ResponseStatus(HttpStatus.OK)
-    public TransactionResponse createTransaction(@RequestBody CreateTransactionRequest request) {
+    public TransactionResponse createTransaction(@Valid @RequestBody CreateTransactionRequest request) {
         // TODO: call service
         return null;
     }
