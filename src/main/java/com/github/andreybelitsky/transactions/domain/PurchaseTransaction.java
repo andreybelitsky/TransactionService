@@ -23,10 +23,12 @@ public class PurchaseTransaction {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    // TODO: add column constraints
+    @Column(nullable = false, length = 50)
     private String description;
 
+    @Column(nullable = false)
     private LocalDate transactionDate;
 
+    @Column(nullable = false, precision = 19, scale = 2)
     private BigDecimal amountUsd;
 }
