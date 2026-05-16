@@ -30,7 +30,8 @@ public class TransactionService {
     }
 
     public ConvertedTransactionResponse getConvertedTransaction(UUID id, String currency) {
-        PurchaseTransaction t = repository.findById(id).get(); // TODO: handle not found
+        PurchaseTransaction t = repository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Transaction not found: " + id));
 
         ExchangeRateResult rate = exchangeRateService.getExchangeRate(currency, t.getTransactionDate());
         BigDecimal converted = t.getAmountUsd().multiply(rate.exchangeRate());
