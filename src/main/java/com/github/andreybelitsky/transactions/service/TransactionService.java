@@ -4,6 +4,7 @@ import com.github.andreybelitsky.transactions.domain.PurchaseTransaction;
 import com.github.andreybelitsky.transactions.dto.ConvertedTransactionResponse;
 import com.github.andreybelitsky.transactions.dto.CreateTransactionRequest;
 import com.github.andreybelitsky.transactions.dto.TransactionResponse;
+import com.github.andreybelitsky.transactions.exception.TransactionNotFoundException;
 import com.github.andreybelitsky.transactions.repository.TransactionRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -31,7 +32,7 @@ public class TransactionService {
 
     public ConvertedTransactionResponse getConvertedTransaction(UUID id, String currency) {
         PurchaseTransaction t = repository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Transaction not found: " + id));
+                .orElseThrow(() -> new TransactionNotFoundException(id));
 
         ExchangeRateResult rate = exchangeRateService.getExchangeRate(currency, t.getTransactionDate());
         BigDecimal converted = t.getAmountUsd().multiply(rate.exchangeRate());
