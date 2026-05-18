@@ -6,6 +6,7 @@ import com.github.andreybelitsky.transactions.service.ExchangeRateResult;
 import com.github.andreybelitsky.transactions.service.ExchangeRateService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -35,6 +36,7 @@ public class TreasuryExchangeRateClient implements ExchangeRateService {
     }
 
     @Override
+    @Cacheable(value = "exchangeRates", key = "#currency + '_' + #purchaseDate")
     public ExchangeRateResult getExchangeRate(String currency, LocalDate purchaseDate) {
         log.debug("Fetching exchange rate for currency={} purchaseDate={}", currency, purchaseDate);
 
@@ -74,7 +76,7 @@ public class TreasuryExchangeRateClient implements ExchangeRateService {
         BigDecimal exchangeRate = new BigDecimal(rateData.exchangeRate());
 
         LocalDate sixMonthsBeforePurchase = purchaseDate.minusMonths(6);
-        if (!rateDate.isAfter(sixMonthsBeforePurchase)) {
+        if (rateDate.isBefore(sixMonthsBeforePurchase)) {
             throw new CurrencyConversionUnavailableException(
                     "No exchange rate within 6 months of purchase date for currency '" + currency + "'");
         }
