@@ -6,3 +6,7 @@ spring:
     password: ''
   flyway:
     enabled: true
+
+treasury:
+  api:
+    base-url: https://api.fiscaldata.treasury.gov
