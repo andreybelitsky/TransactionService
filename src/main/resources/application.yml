@@ -6,7 +6,20 @@ spring:
     password: ''
   flyway:
     enabled: true
+  cache:
+    type: jcache
+    jcache:
+      config: classpath:ehcache.xml
 
 treasury:
   api:
     base-url: https://api.fiscaldata.treasury.gov
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
